@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HSB Term 1 Revision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a friendly, plain-spoken revision workbook for Form 5 students in Trinidad.
+   IDEA: a red-and-black school exercise book: each topic is a page you Look at, Read, then Try.
+   PICTURE: every topic opens with a working diagram or graph students can poke at.
+   COLOUR and TYPE: T&T flag red, black and white; Archivo headings, Atkinson Hyperlegible body.
+   LAYOUT: one column of topic pages, a sticky row of topic chips, score summary at the end. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#131313);--ink:light-dark(#161616,#f1f1f1);--mute:light-dark(#5a5a5a,#b3b3b3);
+--red:light-dark(#ce1126,#ff5c68);--redsoft:light-dark(#fdeced,#35151a);--card:light-dark(#f5f5f3,#1d1d1d);
+--line:light-dark(#dcdcdc,#353535);--ok:light-dark(#0a7a3a,#56d68f);--okbg:light-dark(#e6f5ec,#13301f);
+--bad:light-dark(#b3261e,#ff8b80);--badbg:light-dark(#fcebea,#3a1816);--gold:light-dark(#9a6a00,#f3c14b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+button,select,input,textarea{font:inherit;color:inherit}
+.top{background:var(--red);color:#fff;padding:clamp(26px,5vw,56px) max(5vw,16px) 26px;position:relative;overflow:hidden}
+.top:after{content:"";position:absolute;top:-40px;right:-60px;width:210px;height:330px;transform:rotate(28deg);
+ background:linear-gradient(90deg,#fff 0 14px,#111 14px 196px,#fff 196px)}
+.top>*{position:relative;z-index:1;max-width:760px}
+@media(max-width:700px){.top:after{display:none}.top{border-bottom:10px solid #111;box-shadow:inset 0 -6px 0 #fff}}
+.top h1{font-size:clamp(34px,6vw,52px);font-weight:800}
+.top p{margin:.6em 0 0;font-size:17px;max-width:36em}
+.meter{margin-top:20px;max-width:520px}
+.meter .bar{height:12px;background:rgba(255,255,255,.3);border-radius:8px;overflow:hidden}
+.meter .bar i{display:block;height:100%;width:0;background:#fff;transition:width .4s}
+.meter small{display:block;margin-top:6px;font-size:15px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:8px;padding:10px max(5vw,16px);overflow-x:auto}
+nav a{flex:none;text-decoration:none;color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;font-size:15px;min-height:40px;display:flex;align-items:center;gap:6px}
+nav a.done{border-color:var(--ok);color:var(--ok)}
+nav a.part{border-color:var(--gold)}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+main{max-width:900px;margin:0 auto;padding:0 max(4vw,14px) 40px}
+.topic{padding:40px 0 16px;border-bottom:3px solid var(--ink)}
+.kicker{color:var(--red);font-weight:700;font-size:15px}
+.topic h2{font-size:clamp(28px,4.5vw,40px);margin:4px 0 8px}
+.lead{color:var(--mute);margin:0 0 16px}
+.step{display:flex;align-items:center;gap:10px;margin:26px 0 10px;font-family:Archivo,sans-serif;font-weight:800;font-size:20px}
+.step b{background:var(--ink);color:var(--bg);border-radius:6px;padding:2px 10px;font-size:15px}
+.panel{background:#fff;color:#161616;border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+.panel svg{display:block;width:100%;height:auto}
+.panel .cap{font-size:16px;margin:10px 2px 2px;min-height:3em}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}
+.btns button,.btn{min-height:44px;border:2px solid #161616;background:#fff;color:#161616;border-radius:10px;padding:6px 14px;cursor:pointer;font-weight:700;font-size:15px}
+.btns button[aria-pressed=true]{background:#161616;color:#fff}
+.btn.main{background:var(--red);border-color:var(--red);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.gl{stroke:#e3e3e3}.gl2{stroke:#f1f1f1}.ct{font-size:13px;fill:#444}.ax{stroke:#161616;stroke-width:1.5}
+.key{display:inline-flex;align-items:center;gap:6px}.key i{width:18px;height:4px;border-radius:2px;display:inline-block}
+.range{width:100%;accent-color:#ce1126;min-height:36px}
+.notes{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.notes li{background:var(--card);border-radius:10px;padding:12px 14px}
+.notes li b{color:var(--red)}
+.tip{border-left:4px solid var(--gold);background:var(--card);padding:10px 14px;border-radius:0 10px 10px 0;margin:10px 0}
+.act{border:1.5px solid var(--line);border-radius:14px;padding:16px;margin:14px 0;background:var(--bg)}
+.act .q{margin:0 0 12px;font-weight:700}
+.act .q small{font-weight:400;color:var(--mute)}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;min-height:48px;border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:10px 12px;cursor:pointer;display:flex;gap:10px;align-items:flex-start}
+.opts button span{font-weight:700;flex:none;width:1.4em}
+.opts button.right{border-color:var(--ok);background:var(--okbg)}
+.opts button.wrong{border-color:var(--bad);background:var(--badbg)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,15em);gap:8px 12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.row select,.num input{min-height:44px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);padding:6px 8px;font-size:16px;width:100%}
+.row.right select{border-color:var(--ok);background:var(--okbg)}.row.wrong select{border-color:var(--bad);background:var(--badbg)}
+.row .fix{grid-column:1/-1;font-size:15px;color:var(--bad)}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}}
+.num{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.num input{width:8em}
+textarea{width:100%;min-height:110px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);padding:10px;font-size:16px}
+.scheme{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.scheme label{display:flex;gap:10px;align-items:flex-start;background:var(--card);border-radius:8px;padding:10px;cursor:pointer}
+.scheme input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:#0a7a3a}
+.fb{margin-top:12px;font-size:16px}
+.fb:empty{display:none}
+.fb .v{font-weight:700}.fb .v.ok{color:var(--ok)}.fb .v.no{color:var(--bad)}
+.acts-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0 0;color:var(--mute);font-size:15px}
+.summary{max-width:900px;margin:0 auto;padding:40px max(4vw,14px) 60px}
+.summary table{width:100%;border-collapse:collapse;margin-top:14px}
+.summary td,.summary th{text-align:left;padding:10px 6px;border-bottom:1px solid var(--line)}
+.summary td.n{text-align:right;white-space:nowrap}
+.small{font-size:15px;color:var(--mute)}
+.lining{height:22px;background:#f1f1f1;border-radius:6px;overflow:hidden;margin-top:6px}
+.lining i{display:block;height:100%;background:#c0392b;transition:width .2s}
+.lvl{display:grid;grid-template-columns:8.5em minmax(0,1fr) 4.5em;gap:8px;align-items:center;margin:6px 0;font-size:15px}
+.lvl .b{height:16px;background:#f0f0f0;border-radius:6px;overflow:hidden}.lvl .b i{display:block;height:100%;transition:width .3s}
+.mover{animation:mv 2.6s linear infinite}
+@keyframes mv{from{transform:translateX(0);opacity:0}15%{opacity:1}85%{opacity:1}to{transform:translateX(110px);opacity:0}}
+.hinge{transform-box:view-box;transform-origin:110px 80px}.hinge.go{animation:hg 2.4s ease-in-out}
+@keyframes hg{50%{transform:rotate(-125deg)}}
+.ball{transform-box:view-box;transform-origin:290px 80px}.ball.go{animation:bs 2.6s linear}
+@keyframes bs{to{transform:rotate(360deg)}}
+.syn .nt{opacity:0}.syn.fire .nt{animation:nt 1.8s ease-out forwards}
+@keyframes nt{0%{opacity:0;transform:translateX(-14px)}25%{opacity:1}100%{opacity:1;transform:translateX(10px)}}
+.syn.fire .rc{animation:rc 1.8s forwards}@keyframes rc{0%,55%{fill:#555}100%{fill:#f3c14b}}
+.syn.fire .post{animation:po 1.8s forwards}@keyframes po{0%,60%{fill:#f6d3c2}100%{fill:#ffb59a}}
+.hl{filter:drop-shadow(0 0 5px #f3c14b) drop-shadow(0 0 2px #f3c14b)}
+@media (prefers-reduced-motion:reduce){.mover{animation:none;opacity:0}.hinge.go,.ball.go{animation-duration:.01s}.syn.fire .nt{animation-duration:.01s}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>HSB Term 1 Revision</h1>
+  <p>Form 5 Human and Social Biology. These are the ten topics for the end of term test. For each topic: <b>look</b> at the diagram and play with it, <b>read</b> the short notes, then <b>try</b> the questions. Your answers save on this device.</p>
+  <div class="meter"><div class="bar"><i id="pbar"></i></div><small id="ptext">0 of 0 questions tried</small></div>
+</header>
+<nav id="nav" aria-label="Topics"></nav>
+<main id="main"></main>
+<section class="summary" id="results">
+  <h2>How did you do?</h2>
+  <p class="small">If you joined late or skipped a topic, it shows here with questions left. Go back and finish it. A low score means: read that topic's notes again, press "Start this topic again", and retry.</p>
+  <table><thead><tr><th>Topic</th><th class="n">Tried</th><th class="n">Score</th></tr></thead><tbody id="sumrows"></tbody></table>
+  <p class="small" style="margin-top:18px">Written answers: after you check yourself against the mark scheme, you can press "Copy for Claude" and paste it into Claude for feedback on what you wrote.</p>
+</section>
+<script>
+{
+const KEY='hsb-t1-rev-v1';
+let S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){S={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const L='ABCDEFGH';
+
+/* ---------- content ---------- */
+const T=[
+{id:'cells',title:'Cells, energy and transport',lead:'Why respiration powers everything, how substances cross a cell membrane, and what a bacterium looks like.',
+vis:['membrane','plantcell','bacterium'],
+notes:[
+'Living things do seven things: <b>movement, respiration, sensitivity, growth, reproduction, excretion, nutrition</b>. <b>Respiration</b> is the one that makes all the others possible, because it releases the energy stored in glucose. Respiration happens in the <b>mitochondria</b>.',
+'<b>Excretion</b> means getting rid of waste that was made inside the cells by metabolism (for example carbon dioxide from respiration, urea from the liver). <b>Egestion</b> means passing out faeces. Faeces is food that was never digested and never entered the cells, so egestion is not excretion.',
+'<b>Diffusion</b>: particles spread from where there are many of them (high concentration) to where there are few (low concentration). It needs no energy from the cell.',
+'<b>Osmosis</b>: water moves across a partially permeable membrane (a membrane that lets water through but not bigger molecules like sugar) from where there is more water to where there is less water. It needs no energy.',
+'<b>Active transport</b>: the cell moves particles from where there are few to where there are many, which is against the concentration gradient. A carrier protein in the membrane does the moving, using energy from respiration. So active transport needs mitochondria; diffusion and osmosis do not.',
+'<b>A bacterium</b> is one cell. It has a cell wall, a cell membrane and cytoplasm, and some have a flagellum (a tail for swimming). It has <b>no nucleus</b>: its DNA is a loose loop in the cytoplasm.'],
+acts:[
+{t:'mcq',q:'Which of these needs energy released by respiration?',o:['Carbon dioxide leaving a cell','Water entering a root hair cell by osmosis','A root hair cell taking in mineral ions when there are already more ions inside the cell than in the soil','Oxygen passing from an alveolus into the blood'],a:2,w:'Moving ions from where there are few (soil) to where there are many (inside the cell) is against the gradient. That is active transport, and it needs energy from respiration. The other three are diffusion or osmosis, which need no energy.'},
+{t:'mcq',q:'A strip of raw potato was left in pure water for 30 minutes. What happened?',o:['It became firmer and heavier, because water entered the cells by osmosis','It became soft and lighter, because water left the cells by osmosis','Nothing happened, because the cell wall stops water from entering','It became heavier, because sugar entered the cells by diffusion'],a:0,w:'Pure water has more water than the cell sap, so water moves into the cells by osmosis. The cells swell and press on their walls, so the strip is firm (turgid) and heavier.'},
+{t:'match',q:'Look at the bacterium diagram above. Name each labelled part.',items:[['P','cell wall'],['Q','cytoplasm'],['R','loop of DNA'],['S','flagellum']],ch:['cell wall','cytoplasm','loop of DNA','flagellum','nucleus','mitochondrion'],w:'A bacterium has no nucleus and no mitochondria. Its DNA is a loose loop in the cytoplasm.'},
+{t:'mcq',q:'Which of these is an example of excretion?',o:['Passing out faeces','Breathing out carbon dioxide','Spitting out a seed','Losing blood from a cut'],a:1,w:'Carbon dioxide is made inside cells by respiration, so removing it is excretion. Faeces was never inside the cells, so passing it out is egestion.'},
+{t:'write',q:'A red blood cell is put into pure water. Describe what happens to it, and explain why a plant cell put into pure water does not do the same thing.',m:3,s:['Water enters the red blood cell by osmosis (there is more water outside than inside).','The red blood cell swells and bursts.','The plant cell has a cell wall, which stops it from bursting; it just becomes firm (turgid).']}
+]},
+{id:'plants',title:'Plants, cycles and polluted rivers',lead:'What plants make for us, how carbon and nitrogen get recycled, and what raw sewage does to a river.',
+vis:['leaf','river'],
+notes:[
+'Green plants are <b>producers</b>: they make their own food. Animals, including us, are <b>consumers</b>: we eat food that plants made, or eat animals that ate plants.',
+'<b>Photosynthesis</b>: carbon dioxide + water → glucose + oxygen. <b>Light is the energy source.</b> Chlorophyll is not the energy; it is the green pigment that traps the light.',
+'From glucose, plants make starch and cellulose. With nitrates from the soil, they also make proteins. So we rely on plants for <b>carbohydrates, proteins and oxygen</b>. Plants do not make carbon dioxide for us; they take it in.',
+'<b>Carbon cycle.</b> Photosynthesis takes carbon dioxide out of the air. Respiration, combustion (burning) and decomposition (decay by bacteria and fungi) all put carbon dioxide back into the air.',
+'<b>Nitrogen cycle.</b> Plants cannot use nitrogen gas from the air. <b>Nitrogen-fixing bacteria</b>, in the soil and in the root nodules of peas and beans (like pigeon peas), turn nitrogen gas into compounds that become nitrates. <b>Denitrifying bacteria</b> do the opposite: they turn nitrates back into nitrogen gas, which takes nitrogen out of the soil.',
+'<b>Raw sewage in a river</b> is food (organic matter) for bacteria. The bacteria multiply fast, and their respiration uses up the oxygen dissolved in the water. Fish then cannot get enough oxygen, so they die or swim away.'],
+acts:[
+{t:'match',q:'Look at the plant diagram. What does each arrow, W to Z, show?',items:[['W','light'],['X','water'],['Y','oxygen'],['Z','carbon dioxide']],ch:['light','water','oxygen','carbon dioxide','glucose','heat'],w:'Light comes from the sun. Water comes up from the roots. Carbon dioxide goes into the leaf from the air. Oxygen comes out of the leaf.'},
+{t:'mcq',q:'Which statement about chlorophyll is correct?',o:['It is the source of energy for photosynthesis','It traps light energy','It is made from glucose and oxygen','It is the gas given off by leaves'],a:1,w:'Light is the energy source. Chlorophyll is the green pigment in chloroplasts that traps (absorbs) that light.'},
+{t:'mcq',q:'Which of these ADDS carbon dioxide to the air?',o:['Seaweed photosynthesising in the sea','A young mango tree growing','Burning a cane field','Trees in the Northern Range taking in gas through their leaves'],a:2,w:'Burning (combustion) releases carbon dioxide. Photosynthesis and plant growth remove carbon dioxide from the air.'},
+{t:'mcq',q:'A farmer plants pigeon peas between rows of corn. Why does this help the soil?',o:['Pigeon peas have nitrogen-fixing bacteria in their root nodules, which add nitrogen compounds to the soil','Pigeon peas take in nitrogen gas through their leaves and pass it to the soil','Pigeon peas carry denitrifying bacteria, which make nitrates','Pigeon peas add phosphate fertiliser to the soil'],a:0,w:'Nitrogen-fixing bacteria in the root nodules turn nitrogen gas into nitrogen compounds. Denitrifying bacteria do the opposite and take nitrates away.'},
+{t:'match',q:'Look at the river graph. Just below the place where sewage enters, what happens to each of these?',items:[['number of bacteria','goes up'],['dissolved oxygen','goes down'],['number of fish','goes down']],ch:['goes up','goes down','stays the same'],w:'Bacteria feed on the sewage and multiply. Their respiration uses up the oxygen, so the fish die or leave.'},
+{t:'write',q:'Explain why fish die a short distance below the place where raw sewage enters a river.',m:3,s:['Bacteria feed on the sewage / organic matter.','The bacteria multiply (increase in number).','The bacteria use up the dissolved oxygen in respiration, so the fish do not get enough oxygen (suffocate).']}
+]},
+{id:'food',title:'Food, digestion and absorption',lead:'What each nutrient does, how starch is digested and tested, and how a villus absorbs food.',
+vis:['villus'],
+notes:[
+'<b>Carbohydrates</b>: the main source of energy. <b>Fats</b>: energy source, energy store (under the skin and around organs), insulation, and they help build cell membranes. Fats are <b>not</b> used for growth and repair. <b>Proteins</b>: growth and repair of cells, and to make enzymes, antibodies and haemoglobin.',
+'<b>Vitamin C</b> keeps gums, skin and blood vessels healthy and helps wounds heal. Too little causes <b>scurvy</b>: bleeding gums, loose teeth, slow healing. <b>Vitamin D and calcium</b> harden bones and teeth. Too little causes <b>rickets</b> in children: soft, bent leg bones. <b>Iron</b> is needed to make haemoglobin. Too little causes <b>anaemia</b>: pale and tired.',
+'An <b>enzyme</b> is a protein that speeds up a chemical reaction in the body. <b>Amylase</b> in saliva breaks starch down into <b>maltose</b>, a sugar. That is why bread or crackers taste sweet if you chew them for a long time.',
+'<b>Iodine test</b>: iodine solution turns from orange-brown to <b>blue-black</b> when starch is present. Cooking breaks open the cell walls and membranes, so more starch is released for the iodine to react with.',
+'The small intestine is lined with <b>villi</b>, tiny finger-like folds that give a huge surface for absorption. Their walls are only one cell thick. <b>Glucose, amino acids, water and mineral salts</b> go into the <b>blood capillaries</b> and travel to the liver. <b>Fatty acids and glycerol</b> go into the <b>lacteal</b>, which is part of the lymph system.'],
+acts:[
+{t:'match',q:'Which nutrient is missing from each person’s diet?',items:[['Children in a village have soft, bent leg bones.','vitamin D and calcium'],['A man’s gums bleed and his cuts take weeks to heal.','vitamin C'],['A girl is pale and tired. Her blood has little haemoglobin.','iron'],['A child is not growing well and his muscles are wasting.','protein']],ch:['vitamin D and calcium','vitamin C','iron','protein','fat'],w:'Rickets: vitamin D and calcium. Scurvy: vitamin C. Anaemia: iron. Growth and repair: protein.'},
+{t:'mcq',q:'Which is a use of protein in the body, but NOT a use of fat?',o:['Source of energy','Repairing damaged tissue','Insulation under the skin','Storing energy'],a:1,w:'Fat gives energy, stores energy and insulates, but it is not used for growth and repair. That is protein’s job.'},
+{t:'mcq',q:'Cooked rice was mixed with saliva and kept at 37 °C. After 10 minutes, iodine solution added to the mixture stayed orange-brown. Why?',o:['Amylase in the saliva broke the starch down into maltose','The heat turned the starch into glucose','Water in the saliva dissolved the starch away','Saliva turned the starch into protein'],a:0,w:'Orange-brown means no starch is left. The enzyme amylase digested the starch into the sugar maltose.'},
+{t:'match',q:'Use the villus diagram. Where does each substance go after it is absorbed?',items:[['glucose','blood capillary'],['amino acids','blood capillary'],['fatty acids and glycerol','lacteal'],['water and mineral salts','blood capillary']],ch:['blood capillary','lacteal'],w:'Only fatty acids and glycerol go into the lacteal. Everything else goes into the blood capillaries.'},
+{t:'write',q:'A student added iodine solution to raw dasheen and to boiled dasheen. The boiled dasheen went a much darker blue-black. Explain why.',m:2,s:['Boiling breaks / damages the cell walls and membranes.','So more starch is released (exposed) for the iodine to react with.']}
+]},
+{id:'skeleton',title:'Body organisation, bones and joints',lead:'Cells, tissues, organs and systems; the two kinds of moving joint; and why long bones help athletes.',
+vis:['skeleton','joints'],
+notes:[
+'A <b>cell</b> is the smallest living unit (for example a nerve cell, a lymphocyte). A <b>tissue</b> is a group of similar cells doing one job (for example muscle, blood, epithelium). An <b>organ</b> is made of different tissues working together (for example the heart, the stomach, the skin, a limb such as the arm). An <b>organ system</b> is a group of organs working together (for example the circulatory system).',
+'<b>Ball-and-socket joints</b> (shoulder and hip) let the limb move in all directions. <b>Hinge joints</b> (elbow and knee) move in one plane only, like a door on its hinge.',
+'A long bone in a limb has a joint at each end. The <b>femur</b> (thigh bone) has a ball-and-socket joint at the hip and a hinge joint at the knee. The upper arm bone follows the same pattern at the shoulder and the elbow.',
+'<b>Cartilage</b> covers the ends of the bones in a joint. It is smooth, so it <b>reduces friction</b>, and it is a little squashy, so it <b>absorbs shock</b> when you run or jump. <b>Synovial fluid</b> oils the joint.',
+'Bones act as <b>levers</b>: a muscle pulls on the bone and the joint is the pivot. A longer bone is a longer lever, so the end of the limb moves further and faster for the same pull. Think of a cricket bat: the end of a longer bat moves faster for the same swing.'],
+acts:[
+{t:'match',q:'Is each of these a cell, a tissue, an organ or an organ system?',items:[['a single nerve cell','cell'],['blood','tissue'],['the skin','organ'],['the circulatory system','organ system'],['a lymphocyte','cell'],['epithelium','tissue']],ch:['cell','tissue','organ','organ system'],w:'Blood and epithelium are tissues (groups of similar cells). The skin is an organ because it is made of several tissues.'},
+{t:'match',q:'Look at the skeleton. What kind of joint is at each number?',items:[['1','ball-and-socket'],['2','hinge'],['3','ball-and-socket'],['4','hinge']],ch:['ball-and-socket','hinge'],w:'1 is the shoulder and 3 is the hip: ball-and-socket. 2 is the elbow and 4 is the knee: hinge.'},
+{t:'mcq',q:'Which joints are found at the two ends of the femur?',o:['Hinge at the hip, ball-and-socket at the knee','Ball-and-socket at the hip, hinge at the knee','Hinge at both ends','Ball-and-socket at both ends'],a:1,w:'The hip is ball-and-socket (moves in all directions). The knee is a hinge (one plane only).'},
+{t:'mcq',q:'A footballer has worn away the cartilage in her knee. Which two problems will she have?\nI  The bones will rub and grind together.\nII  The knee will not absorb the shock when she lands.\nIII  The knee will bend in all directions.\nIV  Her leg bones will grow longer.',o:['I and II only','I and III only','II and IV only','III and IV only'],a:0,w:'Cartilage reduces friction (I) and absorbs shock (II). Losing it does not change the type of joint or make bones grow.'},
+{t:'write',q:'A cricketer has very long arms. Explain how this may help her hit the ball harder.',m:2,s:['The arm bones act as levers (muscles pull them, the joint is the pivot).','Longer levers mean the hand / bat moves further and faster for the same muscle pull.']}
+]},
+{id:'blood',title:'Blood, heart and smoking',lead:'Arteries and veins, adrenaline, what blood picks up in each organ, how blood clots, and what cigarette smoke does to the lungs.',
+vis:['organs'],
+notes:[
+'<b>Arteries carry blood away from the heart. Veins carry blood back to the heart.</b> The pulmonary artery carries deoxygenated blood (blood with little oxygen), but it is still an artery because it carries blood away from the heart, to the lungs.',
+'<b>Adrenaline</b> is a hormone made by the <b>adrenal glands</b> when you are frightened or excited. It makes the heart beat faster and breathing get faster, so the muscles get more oxygen and glucose. It gets you ready to fight or run.',
+'Every organ uses oxygen and makes carbon dioxide, so blood leaving any organ (except the lungs) has less oxygen and more carbon dioxide. The <b>liver</b> breaks down extra amino acids and makes <b>urea</b> (this is called deamination), so blood leaving the liver is high in urea. The <b>kidney</b> removes urea, so blood leaving the kidney is low in urea.',
+'<b>Blood clotting</b>: at a cut, platelets and damaged tissue release <b>thrombokinase</b> → this turns prothrombin into <b>thrombin</b> → thrombin turns soluble <b>fibrinogen</b> into insoluble <b>fibrin</b> threads → the fibrin threads make a mesh that traps red blood cells and platelets, forming a clot. Calcium and vitamin K are needed. Clot-busting drugs given after a heart attack dissolve the fibrin.',
+'<b>Cigarette smoke.</b> <b>Tar</b> is a carcinogen: it makes lung cells keep on dividing by mitosis, out of control, which is cancer. Smoke <b>paralyses the cilia</b>, so mucus and germs collect in the airways (smoker’s cough, bronchitis). It makes <b>goblet cells</b> produce extra mucus. In <b>emphysema</b> the walls of the alveoli break down into large spaces, so there is less surface for gas exchange. <b>Carbon monoxide</b> joins to haemoglobin, so the blood carries less oxygen.'],
+acts:[
+{t:'match',q:'Use the organ buttons above. Which organ is the blood leaving?',items:[['Blood that is high in oxygen','lungs'],['Blood that is high in urea','liver'],['Blood that is low in urea','kidney'],['Blood that is high in glucose and amino acids after a meal','ileum']],ch:['lungs','liver','kidney','ileum','leg muscle'],w:'Lungs add oxygen. The liver makes urea. The kidney removes urea. The ileum absorbs digested food.'},
+{t:'order',q:'Put the steps of blood clotting in the right order.',steps:['Platelets and damaged tissue release thrombokinase.','Thrombokinase turns prothrombin into thrombin.','Thrombin turns soluble fibrinogen into insoluble fibrin.','Fibrin threads form a mesh that traps red cells and platelets.'],show:[2,0,3,1],w:'Thrombokinase → thrombin → fibrin → mesh (clot).'},
+{t:'mcq',q:'Which substance is soluble and is carried in the plasma all the time, ready for when a cut happens?',o:['fibrin','fibrinogen','thrombin','haemoglobin'],a:1,w:'Fibrinogen is the soluble protein in plasma. At a cut it is changed into insoluble fibrin.'},
+{t:'mcq',q:'Which blood vessel carries deoxygenated blood away from the heart?',o:['aorta','pulmonary artery','pulmonary vein','vena cava'],a:1,w:'The pulmonary artery takes deoxygenated blood from the heart to the lungs. It is an artery because it carries blood away from the heart.'},
+{t:'mcq',q:'Where is adrenaline made, and what does it do to the heart?',o:['Adrenal glands; speeds up the heart rate','Pancreas; speeds up the heart rate','Adrenal glands; slows down the heart rate','Pituitary gland; slows down the heart rate'],a:0,w:'Adrenaline comes from the adrenal glands (on top of the kidneys) and makes the heart beat faster.'},
+{t:'mcq',q:'Which effect of cigarette smoke causes “smoker’s cough”?',o:['Tar makes lung cells divide out of control','The cilia are paralysed, so mucus collects in the airways','The walls of the alveoli break down','Carbon monoxide joins to haemoglobin'],a:1,w:'The cilia stop sweeping mucus up, so it collects and the smoker coughs to clear it. Uncontrolled cell division is cancer; broken alveolus walls are emphysema.'}
+]},
+{id:'glucose',title:'Blood glucose and diabetes',lead:'How insulin and glucagon keep blood glucose steady, what goes wrong in diabetes, and how to read a glucose graph.',
+vis:['glucose'],
+notes:[
+'<b>Homeostasis</b> means keeping conditions inside the body steady. Blood glucose is normally about <b>4 to 6 mmol per L</b> (millimoles of glucose in each litre of blood).',
+'<b>Glucose too high</b> (after a meal): the <b>pancreas</b> detects it and releases <b>insulin</b>. Insulin makes body cells take in more glucose and use it in respiration, and makes the <b>liver</b> (and muscles) change glucose into <b>glycogen</b> to store it. Blood glucose falls back to normal.',
+'<b>Glucose too low</b> (not eating, exercise): the pancreas releases <b>glucagon</b>. Glucagon makes the liver change glycogen back into glucose and release it into the blood. Blood glucose rises back to normal.',
+'This is <b>negative feedback</b>: a change is detected, and the body’s response <b>reverses</b> the change, bringing the level back to normal. “Negative” does not mean bad.',
+'<b>Type 1 diabetes</b>: the pancreas makes little or no insulin, so blood glucose stays high for a long time. Above about <b>10 mmol per L</b> the kidneys cannot take all the glucose back, so <b>glucose appears in the urine</b>. The glucose in the urine pulls water with it, so the person passes a lot of urine, loses water and is always thirsty.',
+'<b>Type 2 diabetes</b>: the body’s cells stop responding well to insulin. It is linked to being overweight, not exercising, and eating a lot of sugar and fatty food. You lower your chance of getting it by <b>exercising regularly</b>, eating <b>less sugar and fat and more fibre</b>, and keeping a <b>healthy weight</b>.'],
+acts:[
+{t:'num',q:'Read the graph. What was Marcus’s blood glucose before lunch, at 0 hours?',a:4.5,tol:.25,u:'mmol per L',w:'Marcus’s line starts halfway between 4 and 5: 4.5 mmol per L.'},
+{t:'num',q:'What was the highest blood glucose that Dana reached?',a:16,tol:.3,u:'mmol per L',w:'Dana’s line peaks at 16 mmol per L, at 1.5 hours.'},
+{t:'num',q:'How many hours after lunch did Marcus’s glucose first fall back to 5 mmol per L?',a:2,tol:.15,u:'hours',w:'Marcus’s line comes back down to 5 at 2 hours.'},
+{t:'num',q:'Look at the dotted line at 10 mmol per L. For about how many hours was Dana’s glucose above it (high enough for glucose to appear in her urine)?',a:3,tol:.3,u:'hours',w:'Dana goes above 10 at 0.5 hours and comes back down to 10 at 3.5 hours: 3.5 − 0.5 = 3 hours.'},
+{t:'match',q:'Complete these.',items:[['The organ that detects a rise in blood glucose','pancreas'],['The hormone released when blood glucose is high','insulin'],['The hormone released when blood glucose is low','glucagon'],['The organ that stores glucose as glycogen','liver']],ch:['pancreas','liver','kidney','insulin','glucagon','adrenaline'],w:'Pancreas detects and makes both hormones. Insulin lowers glucose; glucagon raises it. The liver stores glycogen.'},
+{t:'mcq',q:'Dana has Type 1 diabetes. Why does her blood glucose stay high for so long?',o:['Her pancreas makes little or no insulin','Her pancreas makes too much insulin','Her liver stores too much glycogen','Her kidneys take back too much water'],a:0,w:'Without insulin, cells do not take in the glucose and the liver does not store it, so it stays in the blood.'},
+{t:'write',q:'Describe how insulin brings blood glucose back down to normal.',m:3,s:['Insulin makes body cells take in (absorb) glucose from the blood.','Insulin makes the liver (and muscles) change glucose into glycogen and store it.','Cells use more glucose in respiration.']},
+{t:'write',q:'A person whose diabetes is not controlled passes a lot of urine and is always thirsty. Explain why.',m:2,s:['Blood glucose is above the level the kidney can take back, so glucose is lost in the urine.','The glucose takes extra water with it into the urine, so the body loses a lot of water and the person feels thirsty.']}
+]},
+{id:'temp',title:'Body temperature and the skin',lead:'Why exercise heats you up, how the skin cools you down, and why a humid day makes it harder.',
+vis:['temp','skin'],
+notes:[
+'Your <b>core</b> temperature (inside the body, around the heart and other organs) stays at about <b>37 °C</b>. The control centre is the <b>hypothalamus</b> in the brain. <b>Temperature receptors</b> in the skin (and in the hypothalamus) detect changes. The <b>effectors</b> that do something about it include the <b>sweat glands</b>, the small arteries (<b>arterioles</b>) in the skin, and the muscles (shivering).',
+'Think of the plastic water tank on a house. When the water level drops, the float drops and opens the valve, so water comes in. When the tank is full, the float rises and shuts the valve. The level is kept steady because the response <b>reverses</b> the change. That is negative feedback.',
+'<b>Exercise</b>: the muscles respire much faster, and respiration releases heat. So your temperature rises.',
+'<b>When you are too hot</b>: (1) <b>vasodilation</b>: the arterioles to the skin widen, so more blood flows near the surface and loses heat to the air; that is why your face goes red. (2) <b>Sweating</b>: the water in sweat <b>evaporates</b>, and evaporation takes heat energy from the skin. Sweat is not cold; it is the evaporation that cools you.',
+'<b>Humid air</b> already has a lot of water vapour in it, so sweat evaporates slowly and you stay hot for longer. It is the same reason clothes on the line take long to dry on a muggy rainy-season day.',
+'<b>When you are too cold</b>: vasoconstriction (arterioles narrow, less blood near the surface), shivering (muscles respire to make heat), sweating stops, and the hair erector muscles raise the hairs (goose bumps).'],
+acts:[
+{t:'num',q:'Look at the humid-day line. What was Jaden’s core temperature just before training started?',a:36.8,tol:.05,u:'°C',w:'The line is flat at 36.8 °C before 4:00.'},
+{t:'num',q:'What was his highest core temperature on the humid day?',a:38.6,tol:.05,u:'°C',w:'The humid-day line peaks at 38.6 °C at 4:20, when training stopped.'},
+{t:'write',q:'Explain why Jaden’s temperature rose during training.',m:2,s:['His muscles were respiring faster (more respiration) to release energy for running.','Respiration releases heat, so the extra heat raised his temperature.']},
+{t:'match',q:'Look at the skin diagram. Name each labelled part.',items:[['P','sweat gland'],['Q','sweat pore'],['R','arteriole (blood vessel)'],['S','hair erector muscle'],['T','fat layer']],ch:['sweat gland','sweat pore','arteriole (blood vessel)','hair erector muscle','fat layer','nerve'],w:'P is the coiled sweat gland, Q is the pore where sweat comes out, R is the blood vessel near the surface, S is the small muscle that raises the hair, T is the fat layer.'},
+{t:'match',q:'Match each part of the temperature control loop.',items:[['Detects the change (receptor)','temperature receptors in the skin'],['Control centre','hypothalamus'],['Effector that cools the body','sweat glands']],ch:['temperature receptors in the skin','hypothalamus','sweat glands','pancreas','pituitary gland'],w:'Receptors detect, the hypothalamus decides, the sweat glands (and skin arterioles) carry out the response.'},
+{t:'mcq',q:'In negative feedback, what does the word “negative” mean?',o:['The change is harmful to the body','The response reverses the change and brings the level back to normal','The level always goes down','The body stops responding'],a:1,w:'Negative means the response goes the opposite way to the change, bringing it back to the set point.'},
+{t:'write',q:'After training, Jaden’s face was red. Explain how this helps him lose heat. Use the word vasodilation.',m:2,s:['Vasodilation: the arterioles that carry blood to the skin widen.','More blood flows near the skin surface, so more heat is lost (radiated) to the air.']},
+{t:'mcq',q:'Compare the two lines on the graph. Why did Jaden stay hot for longer on the humid day?',o:['The air already had a lot of water vapour, so his sweat evaporated slowly','Humid air made his muscles respire faster','Humidity stopped vasodilation','He made less sweat on the humid day'],a:0,w:'Sweat cools you by evaporating. In humid air, evaporation is slow, so less heat is removed.'}
+]},
+{id:'kidney',title:'The kidney and water balance',lead:'How a nephron filters blood, why healthy urine has no glucose, and how ADH controls water.',
+vis:['nephron','adh'],
+notes:[
+'Each kidney is made of about a million tiny tubes called <b>nephrons</b>. A nephron makes urine.',
+'<b>Ultrafiltration</b>: blood enters the <b>glomerulus</b> (a knot of capillaries) under high pressure. Small substances (<b>water, glucose, urea, salts</b>) are pushed out into the <b>Bowman’s capsule</b>. This liquid is the <b>filtrate</b>. Big things (<b>red blood cells and proteins</b>) are too large and stay in the blood.',
+'<b>Selective reabsorption</b>: in the first coiled part of the tubule (the <b>proximal convoluted tubule</b>), <b>all the glucose</b>, plus some salts and water, are taken back into the blood. That is why healthy urine has no glucose.',
+'<b>ADH</b> (antidiuretic hormone) is released by the <b>pituitary gland</b> in the brain. It controls how much water the <b>collecting duct</b> lets back into the blood.',
+'<b>Short of water</b> (sweating, not drinking): the blood becomes more <b>concentrated</b> → the pituitary releases <b>more ADH</b> → the collecting duct lets <b>more water back</b> into the blood → a <b>small amount of dark, concentrated urine</b>.',
+'<b>Too much water</b>: the blood becomes more <b>dilute</b> → <b>less ADH</b> → the collecting duct lets <b>less water back</b> → <b>a lot of pale, dilute urine</b>. The kidneys can save water but they cannot make it, so after heavy sweating you must <b>drink</b>.'],
+acts:[
+{t:'match',q:'Look at the nephron diagram. Name each labelled part.',items:[['G','glomerulus'],['H','Bowman’s capsule'],['I','proximal convoluted tubule'],['J','loop of Henle'],['K','collecting duct']],ch:['glomerulus','Bowman’s capsule','proximal convoluted tubule','loop of Henle','collecting duct','ureter'],w:'Blood is filtered from G into H. Glucose is taken back in I. Water is controlled by ADH in K.'},
+{t:'match',q:'Does each substance pass into the filtrate, or is it too big and stays in the blood?',items:[['red blood cells','stays in the blood'],['protein','stays in the blood'],['glucose','passes into the filtrate'],['urea','passes into the filtrate'],['salt','passes into the filtrate'],['water','passes into the filtrate']],ch:['passes into the filtrate','stays in the blood'],w:'Only the big things (red blood cells and protein) stay in the blood.'},
+{t:'mcq',q:'Where is ALL the glucose taken back into the blood, and what is this process called?',o:['Glomerulus; ultrafiltration','Proximal convoluted tubule; selective reabsorption','Collecting duct; osmosis','Bowman’s capsule; selective reabsorption'],a:1,w:'All glucose is reabsorbed in the proximal convoluted tubule. Because the kidney chooses what to take back, it is called selective reabsorption.'},
+{t:'order',q:'Kevin drank three bottles of coconut water after football. Put the steps in order to explain why he passed a lot of pale urine.',steps:['His blood became more dilute.','His pituitary gland released less ADH.','The walls of the collecting duct let less water back into the blood.','More water stayed in the urine, so it was a lot and pale.'],show:[3,1,0,2],w:'Dilute blood → less ADH → less water taken back → lots of pale urine. Heavy sweating does the exact opposite.'},
+{t:'mcq',q:'After a long walk in the hot sun without drinking, what is the ONLY way to bring the body’s water back to normal?',o:['Pass more urine','Make more ADH','Drink water or other fluids','Sweat more'],a:2,w:'ADH helps the kidneys save water, but they cannot make water. You have to drink.'}
+]},
+{id:'repro',title:'Menstrual cycle, pregnancy and birth control',lead:'The four hormones of the cycle, the parts of the female system, the placenta, birth control and STIs.',
+vis:['cycle','repro'],
+notes:[
+'The <b>menstrual cycle</b> is the monthly cycle that gets the uterus ready for a baby. It lasts about 28 days. <b>Day 1 is the first day of bleeding</b> (menstruation), when the old lining of the uterus breaks down and leaves the body.',
+'<b>FSH</b> (from the pituitary) makes an egg ripen in the ovary. <b>Oestrogen</b> (from the ovary) rebuilds the uterus lining. A sudden sharp rise of <b>LH</b> (from the pituitary) causes <b>ovulation</b>, the release of an egg, around day 14. <b>Progesterone</b> (from the ovary) keeps the lining thick in the second half. If there is no pregnancy, progesterone falls, the lining is no longer kept up, and it breaks down.',
+'<b>Parts</b>: the <b>ovary</b> makes eggs and hormones. The <b>oviduct</b> (Fallopian tube) carries the egg; fertilisation usually happens here. The <b>uterus</b> is where the embryo implants and grows. The <b>cervix</b> is the ring of muscle at the neck of the uterus. The <b>vagina</b> leads to the outside.',
+'<b>Fertilisation</b>: the nucleus of the sperm joins (fuses) with the nucleus of the egg. Each has half the usual number of chromosomes, so the new cell has the full number. The new cell is a <b>zygote</b>.',
+'<b>The placenta</b>: oxygen, glucose, amino acids and antibodies pass from <b>mother to baby</b>. Carbon dioxide and urea pass from <b>baby to mother</b>. The two bloods come very close but do not mix: the mother’s higher blood pressure would burst the baby’s small vessels, and their blood groups may not match, so the blood would clump. <b>Smoking</b>: carbon monoxide and nicotine cut the baby’s oxygen supply (low birth weight). <b>Alcohol</b> crosses the placenta and can damage the baby’s brain and organs.',
+'<b>Birth control</b>: barrier (condom: a thin cover stops sperm getting in), hormonal (the pill: hormones stop the ovaries releasing eggs), IUD (a device in the uterus stops an embryo implanting), surgical (vasectomy: the man’s sperm tubes are cut and tied; tubal ligation: the woman’s oviducts are cut and tied). <b>Only the condom also protects against STIs.</b>',
+'<b>STIs</b> (sexually transmitted infections). Caused by <b>bacteria</b>: gonorrhoea, syphilis, chlamydia (can be cured with antibiotics). Caused by <b>viruses</b>: HIV, genital herpes (antibiotics do not work). A mother with HIV can pass it to her baby <b>across the placenta, during birth, or in breast milk</b>.'],
+acts:[
+{t:'match',q:'Use the hormone graph. What is each hormone’s job?',items:[['FSH','makes an egg ripen in the ovary'],['LH','its sudden rise causes ovulation'],['oestrogen','rebuilds the uterus lining after bleeding'],['progesterone','keeps the lining thick in the second half']],ch:['makes an egg ripen in the ovary','its sudden rise causes ovulation','rebuilds the uterus lining after bleeding','keeps the lining thick in the second half'],w:'FSH ripens, LH releases, oestrogen rebuilds, progesterone keeps.'},
+{t:'num',q:'Move the slider. On which day does LH reach its peak?',a:14,tol:0,u:'',w:'The LH spike is on day 14. Ovulation happens then.'},
+{t:'write',q:'If a woman does not become pregnant, the lining of the uterus breaks down at the end of the cycle. Use the graph to explain why.',m:2,s:['Progesterone (and oestrogen) levels fall at the end of the cycle.','Without progesterone the lining is no longer kept thick, so it breaks down (menstruation).']},
+{t:'match',q:'Look at the diagram of the female system. Name each labelled part.',items:[['P','oviduct'],['Q','ovary'],['R','uterus'],['S','cervix'],['T','vagina']],ch:['oviduct','ovary','uterus','cervix','vagina','bladder'],w:'Eggs are made in Q (ovary), fertilisation is in P (oviduct), the embryo implants in R (uterus).'},
+{t:'mcq',q:'Which describes fertilisation?',o:['The nucleus of the sperm fuses with the nucleus of the egg, forming a zygote','The sperm enters the uterus, forming an embryo','The egg divides into two, forming a zygote','The egg attaches to the uterus lining, forming a placenta'],a:0,w:'Fertilisation is the fusing of the two nuclei. The new cell is the zygote.'},
+{t:'match',q:'Which way does each substance cross the placenta?',items:[['oxygen','mother to baby'],['glucose','mother to baby'],['antibodies','mother to baby'],['carbon dioxide','baby to mother'],['urea','baby to mother']],ch:['mother to baby','baby to mother'],w:'Food, oxygen and antibodies go to the baby. The baby’s wastes, carbon dioxide and urea, go to the mother.'},
+{t:'write',q:'Explain why a pregnant woman is told not to smoke or drink alcohol.',m:2,s:['Smoking: carbon monoxide / nicotine reduce the oxygen reaching the baby, so it may be born small (low birth weight) or early.','Alcohol crosses the placenta and can damage the baby’s brain / organs.']},
+{t:'match',q:'How does each method of birth control work?',items:[['condom','a thin cover stops sperm getting into the vagina'],['contraceptive pill','hormones stop the ovaries releasing eggs'],['IUD','a device in the uterus stops an embryo implanting'],['vasectomy','the man’s sperm tubes are cut and tied'],['tubal ligation','the woman’s oviducts are cut and tied']],ch:['a thin cover stops sperm getting into the vagina','hormones stop the ovaries releasing eggs','a device in the uterus stops an embryo implanting','the man’s sperm tubes are cut and tied','the woman’s oviducts are cut and tied'],w:'Barrier, hormonal, IUD, and two surgical methods. Only the condom also protects against STIs.'},
+{t:'match',q:'Is each STI caused by a bacterium or a virus?',items:[['gonorrhoea','bacterium'],['HIV','virus'],['syphilis','bacterium'],['genital herpes','virus'],['chlamydia','bacterium']],ch:['bacterium','virus'],w:'Bacterial STIs can be cured with antibiotics. Viral STIs cannot.'},
+{t:'mcq',q:'Which is NOT a way that a mother with HIV can pass the virus to her baby?',o:['Across the placenta during pregnancy','Through contact with blood during birth','Through breast milk','Through the baby’s vaccinations'],a:3,w:'The three routes are the placenta, birth, and breast milk.'}
+]},
+{id:'nerves',title:'Nerves, synapses and learning',lead:'How a message crosses the gap between two nerve cells, and why practice makes the connection stronger.',
+vis:['synapse'],
+notes:[
+'A <b>neurone</b> is a nerve cell. A <b>synapse</b> is where one neurone passes a message to the next. Between them is a tiny gap called the <b>synaptic cleft</b>.',
+'The message travels along a neurone as an electrical <b>impulse</b>, but the impulse cannot jump the gap. A chemical called a <b>neurotransmitter</b> carries the message across.',
+'<b>The steps</b>: (1) an impulse arrives at the end of the sending neurone; (2) small sacs called <b>vesicles</b> release neurotransmitter into the cleft; (3) the neurotransmitter <b>diffuses</b> across the cleft; (4) it joins to <b>receptors</b> on the next neurone, and a new impulse starts there.',
+'Vesicles are only on the sending side and receptors are only on the receiving side, so a message can only cross a synapse <b>one way</b>.',
+'<b>Learning</b>: when the same synapses are used again and again, they get stronger. <b>More neurotransmitter</b> is released, <b>more receptors</b> are made on the next neurone, and new branches and connections can grow. It is like a short-cut across the Savannah: the more people walk it, the clearer the track becomes.'],
+acts:[
+{t:'match',q:'Look at the synapse diagram. Name each labelled part.',items:[['A','vesicle'],['B','neurotransmitter'],['C','synaptic cleft'],['D','receptor']],ch:['vesicle','neurotransmitter','synaptic cleft','receptor','impulse','mitochondrion'],w:'Vesicles (A) hold neurotransmitter (B), which crosses the cleft (C) and joins to receptors (D).'},
+{t:'order',q:'Put these steps in order to show how a message crosses a synapse.',steps:['An impulse arrives at the end of the sending neurone.','Vesicles move to the membrane and release neurotransmitter into the cleft.','Neurotransmitter diffuses across the synaptic cleft.','Neurotransmitter joins to receptors on the next neurone.','A new impulse starts in the next neurone.'],show:[2,4,0,3,1],w:'Arrive → release → diffuse → join → new impulse.'},
+{t:'mcq',q:'Which change would NOT make a synapse stronger?',o:['More neurotransmitter released each time','More receptors on the next neurone','New branches making extra connections','The synaptic cleft getting much wider'],a:3,w:'A wider gap would make it harder for the neurotransmitter to cross. The other three all strengthen the synapse.'},
+{t:'mcq',q:'Why can a message only cross a synapse in one direction?',o:['Vesicles are only on the sending side and receptors only on the receiving side','The cleft is too wide to cross backwards','Impulses only travel towards the brain','Neurotransmitter is too big to diffuse'],a:0,w:'Only the sending side can release neurotransmitter, and only the receiving side has receptors for it.'}
+]}
+];
+
+/* ---------- graph helper ---------- */
+const interp=(p,x)=>{for(let i=1;i<p.length;i++){if(x<=p[i][0]){const[a,b]=p[i-1],[c,d]=p[i];return b+(d-b)*(x-a)/(c-a)}}return p[p.length-1][1]};
+function chart(box,cfg){
+  const svg=box.querySelector('svg');
+  const draw=()=>{
+    const W=box.clientWidth,H=box.clientHeight;if(!W)return;
+    const sm=W<470,m={l:60,r:12,t:22,b:46};
+    const X=v=>m.l+(v-cfg.x[0])/(cfg.x[1]-cfg.x[0])*(W-m.l-m.r);
+    const Y=v=>H-m.b-(v-cfg.y[0])/(cfg.y[1]-cfg.y[0])*(H-m.t-m.b);
+    let s='';
+    if(cfg.band){const[a,b,l]=cfg.band;s+=`<rect x="${X(a)}" y="${m.t}" width="${X(b)-X(a)}" height="${H-m.t-m.b}" fill="#ce1126" opacity=".09"/><text x="${(X(a)+X(b))/2}" y="${m.t+15}" text-anchor="middle" class="ct" style="font-weight:700;fill:#ce1126">${l}</text>`}
+    (cfg.minor||[]).forEach(v=>{s+=`<line class="gl2" x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}"/>`});
+    cfg.yt.forEach(v=>{s+=`<line class="gl" x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}"/><text class="ct" x="${m.l-6}" y="${Y(v)+4}" text-anchor="end">${v}</text>`});
+    cfg.xt.forEach(([v,l],i)=>{s+=`<line class="gl" x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${H-m.b}"/>`;if(!(sm&&cfg.xt.length>7&&i%2))s+=`<text class="ct" x="${X(v)}" y="${H-m.b+17}" text-anchor="middle">${l}</text>`});
+    s+=`<line class="ax" x1="${m.l}" x2="${m.l}" y1="${m.t}" y2="${H-m.b}"/><line class="ax" x1="${m.l}" x2="${W-m.r}" y1="${H-m.b}" y2="${H-m.b}"/>`;
+    s+=`<text class="ct" x="${(m.l+W-m.r)/2}" y="${H-6}" text-anchor="middle" style="font-weight:700">${cfg.xl}</text>`;
+    s+=`<text class="ct" transform="translate(13 ${(m.t+H-m.b)/2}) rotate(-90)" text-anchor="middle" style="font-weight:700">${cfg.yl}</text>`;
+    (cfg.hl||[]).forEach(([v,l])=>{s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#161616" stroke-width="2" stroke-dasharray="3 5"/><text class="ct" x="${W-m.r-4}" y="${Y(v)-6}" text-anchor="end" style="font-weight:700">${l}</text>`});
+    (cfg.vl||[]).forEach(([v,l])=>{s+=`<line x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${H-m.b}" stroke="#161616" stroke-width="2"/><text class="ct" x="${X(v)+5}" y="${m.t+14}" style="font-weight:700">${l}</text>`});
+    cfg.series.filter(z=>z.on!==false).forEach(z=>{s+=`<polyline fill="none" stroke="${z.c}" stroke-width="3" stroke-dasharray="${z.d||''}" stroke-linejoin="round" points="${z.p.map(([a,b])=>X(a).toFixed(1)+','+Y(b).toFixed(1)).join(' ')}"/>`});
+    if(cfg.cur!=null){const cx=X(cfg.cur);s+=`<line x1="${cx}" x2="${cx}" y1="${m.t}" y2="${H-m.b}" stroke="#ce1126" stroke-width="2"/>`;cfg.series.filter(z=>z.on!==false).forEach(z=>{s+=`<circle cx="${cx}" cy="${Y(interp(z.p,cfg.cur))}" r="5" fill="${z.c}" stroke="#fff" stroke-width="2"/>`})}
+    svg.innerHTML=s;
+  };
+  const ro=new ResizeObserver(draw);ro.observe(box);box._draw=draw;return draw;
+}
+const keyHTML=(c,n,d)=>`<span class="key"><i style="background:${d?`repeating-linear-gradient(90deg,${c} 0 5px,transparent 5px 8px)`:c}"></i>${n}</span>`;
+const press=(wrap,btn)=>{wrap.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===btn))};
+const restart=el=>{el.classList.remove('go');void el.getBoundingClientRect();el.classList.add('go')};
+
+/* ---------- visuals ---------- */
+const AR=`<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#161616"/></marker></defs>`;
+const lab=(x,y,t,lx,ly)=>`${lx!=null?`<line x1="${x}" y1="${y}" x2="${lx}" y2="${ly}" stroke="#161616" stroke-width="1.5"/>`:''}<circle cx="${lx??x}" cy="${ly??y}" r="13" fill="#161616"/><text x="${lx??x}" y="${(ly??y)+5}" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">${t}</text>`;
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+const dots=(n,x0,x1,r,c)=>{let s='';for(let i=0;i<n;i++)s+=`<circle cx="${(x0+rnd()*(x1-x0)).toFixed(1)}" cy="${(28+rnd()*150).toFixed(1)}" r="${r}" fill="${c}"/>`;return s};
+const VIS={
+membrane:{h:`<div class="btns" role="group" aria-label="Transport type"><button data-m="d" aria-pressed="true">Diffusion</button><button data-m="o">Osmosis</button><button data-m="a">Active transport</button></div><svg viewBox="0 0 400 230" aria-label="Particles on two sides of a cell membrane"></svg><p class="cap"></p>`,
+ init(el){const svg=el.querySelector('svg'),cap=el.querySelector('.cap');
+ const M={d:{c:'#1f5fbf',cap:'<b>Diffusion. No energy needed.</b> Oxygen spreads from side A, where there is a lot of it, to side B, where there is less, until it is evenly spread.'},
+ o:{c:'#3aa0e0',cap:'<b>Osmosis. No energy needed.</b> Only water (small blue dots) can pass. Water moves from side A (more water, dilute) to side B (less water, strong sugar solution). The big orange sugar molecules cannot get through.'},
+ a:{c:'#7a3bbf',cap:'<b>Active transport. Needs energy from respiration.</b> The cell pulls ions from side A, where there are FEW, into side B, where there are MANY. That is against the gradient, so a carrier protein (purple) does it using energy from the mitochondria.'}};
+ const draw=k=>{seed=11;let s=AR+`<rect x="190" y="14" width="20" height="186" rx="4" fill="#f4dfae" stroke="#b88a2c"/>`;
+  if(k==='d')s+=dots(16,12,178,5,'#1f5fbf')+dots(4,222,388,5,'#1f5fbf');
+  if(k==='o')s+=dots(24,12,178,3.5,'#3aa0e0')+dots(2,12,178,9,'#f08a24')+dots(9,222,388,3.5,'#3aa0e0')+dots(9,222,388,9,'#f08a24');
+  if(k==='a')s+=dots(4,12,178,5,'#7a3bbf')+dots(15,222,388,5,'#7a3bbf')+`<rect x="186" y="96" width="28" height="30" rx="8" fill="#7a3bbf"/><text x="200" y="146" text-anchor="middle" font-size="12" fill="#7a3bbf" font-weight="700">carrier</text>`;
+  s+=`<g>${[0,.85,1.7].map(d=>`<circle class="mover" style="animation-delay:${d}s" cx="145" cy="111" r="${k==='o'?4:5}" fill="${M[k].c}"/>`).join('')}</g>`;
+  s+=`<text x="90" y="222" text-anchor="middle" font-size="15" font-weight="700">Side A</text><text x="310" y="222" text-anchor="middle" font-size="15" font-weight="700">Side B</text>`;
+  svg.innerHTML=s;cap.innerHTML=M[k].cap};
+ el.querySelector('.btns').onclick=e=>{const b=e.target.closest('button');if(!b)return;press(el,b);draw(b.dataset.m)};draw('d')}},
+plantcell:{h:`<div class="btns" role="group" aria-label="Solution"><button data-m="w">In pure water</button><button data-m="n" aria-pressed="true">Normal</button><button data-m="s">In strong sugar solution</button></div><svg viewBox="0 0 400 200" aria-label="A plant cell"></svg><p class="cap"></p>`,
+ init(el){const svg=el.querySelector('svg'),cap=el.querySelector('.cap');
+ const M={w:[3,14,'<b>Pure water:</b> water enters the vacuole by osmosis. The cell swells and presses hard on the wall, so it is firm (turgid). The wall stops it bursting.'],
+ n:[3,30,'<b>Normal:</b> the membrane sits against the cell wall and the vacuole is a medium size.'],
+ s:[34,52,'<b>Strong sugar solution:</b> water leaves the vacuole by osmosis. The vacuole shrinks and the membrane pulls away from the wall. This is plasmolysis. The wall keeps its shape, and sugar solution fills the gap because the wall lets everything through.']};
+ const draw=k=>{const[d,v,c]=M[k];let s=`<rect x="110" y="12" width="180" height="176" rx="14" fill="${k==='s'?'#fde3c4':'#e9f5e1'}" stroke="#3c8d2f" stroke-width="8"/>`;
+  s+=`<rect x="${114+d}" y="${16+d}" width="${172-2*d}" height="${168-2*d}" rx="${12+d/2}" fill="#f2f7d8" stroke="#555" stroke-width="2"/>`;
+  s+=`<rect x="${114+v}" y="${16+v}" width="${172-2*v}" height="${168-2*v}" rx="${14+v/3}" fill="#cfe6f7"/><circle cx="${130+d}" cy="${36+d}" r="10" fill="#9b6bc4"/>`;
+  s+=`<text x="300" y="30" font-size="13">cell wall</text><text x="300" y="190" font-size="13">membrane</text><text x="200" y="104" text-anchor="middle" font-size="13">vacuole</text>`;
+  svg.innerHTML=s;cap.innerHTML=c};
+ el.querySelector('.btns').onclick=e=>{const b=e.target.closest('button');if(!b)return;press(el,b);draw(b.dataset.m)};draw('n')}},
+bacterium:{h:`<svg viewBox="0 0 400 190" aria-label="A bacterium with parts labelled P to S"><rect x="60" y="55" width="230" height="86" rx="43" fill="#e9eedb" stroke="#333" stroke-width="7"/><rect x="68" y="63" width="214" height="70" rx="35" fill="#f6f1d6" stroke="#888" stroke-width="1.5"/><path d="M150 98c0-22 30-26 45-14s40 8 38 24-34 22-50 12-33 2-33-22z" fill="none" stroke="#7a3bbf" stroke-width="3"/><path d="M290 98c15-14 25 14 40 0s25 14 40 0" fill="none" stroke="#333" stroke-width="3"/>${lab(130,55,'P',130,22)}${lab(100,110,'Q',40,170)}${lab(232,106,'R',250,172)}${lab(352,92,'S',352,40)}</svg><p class="cap">A bacterium. Notice there is no nucleus.</p>`},
+leaf:{h:`<svg viewBox="0 0 400 270" aria-label="A plant with arrows W, X, Y and Z">${AR}<circle cx="48" cy="44" r="26" fill="#f3c14b"/><path d="M230 52c60-40 150-10 150 40-40 40-120 50-150-40z" fill="#4c9a3a" stroke="#2f6b22" stroke-width="2"/><path d="M230 52c-40-30-130-10-130 40 40 40 100 40 130-40z" fill="#5aab45" stroke="#2f6b22" stroke-width="2"/><line x1="230" y1="60" x2="230" y2="220" stroke="#2f6b22" stroke-width="7"/><line x1="0" y1="220" x2="400" y2="220" stroke="#8a5a2b" stroke-width="3"/><path d="M230 220l-30 35M230 220l28 38M230 220l0 45M215 238l-30 10M246 242l30 8" stroke="#8a5a2b" stroke-width="3" fill="none"/>
+<line x1="80" y1="58" x2="140" y2="80" stroke="#161616" stroke-width="3" marker-end="url(#ah)"/>${lab(104,56,'W')}
+<line x1="248" y1="250" x2="248" y2="140" stroke="#161616" stroke-width="3" marker-end="url(#ah)"/>${lab(270,195,'X')}
+<line x1="300" y1="44" x2="355" y2="12" stroke="#161616" stroke-width="3" marker-end="url(#ah)"/>${lab(345,44,'Y')}
+<line x1="392" y1="160" x2="335" y2="112" stroke="#161616" stroke-width="3" marker-end="url(#ah)"/>${lab(380,128,'Z')}</svg><p class="cap">The arrows show what goes into and out of the plant during photosynthesis.</p>`},
+river:{h:`<div class="small" style="display:flex;gap:14px;flex-wrap:wrap">${keyHTML('#a0522d','bacteria')}${keyHTML('#1f5fbf','dissolved oxygen')}${keyHTML('#161616','fish',1)}</div><div class="fig"><svg></svg></div><label class="small" for="rv">Move along the river</label><input class="range" id="rv" type="range" min="0" max="10" step=".5" value="0"><p class="cap"></p>`,
+ init(el){const box=el.querySelector('.fig'),cap=el.querySelector('.cap'),r=el.querySelector('input');
+ const cfg={x:[0,10],y:[0,100],xt:[0,1,2,3,4,5,6,7,8,9,10].map(v=>[v,v]),yt:[0,25,50,75,100],xl:'Distance down the river / km',yl:'Amount',vl:[[2,'sewage enters']],cur:0,series:[
+ {c:'#a0522d',p:[[0,10],[2,10],[3,60],[4,90],[5,85],[6,60],[7.5,30],[9,12],[10,10]]},
+ {c:'#1f5fbf',p:[[0,90],[2,90],[3,70],[4,30],[5,15],[6,25],[7.5,55],[9,85],[10,90]]},
+ {c:'#161616',d:'7 5',p:[[0,80],[2,80],[3,60],[4,20],[5,5],[6,5],[7.5,25],[9,70],[10,80]]}]};
+ const say=v=>v<2?'<b>Above the outlet:</b> clean water, plenty of oxygen, healthy fish, few bacteria.':v<3.5?'<b>Just below the outlet:</b> bacteria feed on the sewage and multiply fast. Their respiration starts using up the oxygen.':v<6.5?'<b>Oxygen is at its lowest.</b> Fish cannot get enough oxygen, so they die or swim away.':v<8.5?'<b>Recovering:</b> most of the sewage has been broken down, so bacteria numbers fall and oxygen comes back from the air and water plants.':'<b>Far downstream:</b> the river has recovered and the fish are back.';
+ const d=chart(box,cfg);r.oninput=()=>{cfg.cur=+r.value;d();cap.innerHTML=say(+r.value)};cap.innerHTML=say(0)}},
+villus:{h:`<div class="btns" role="group" aria-label="Choose a substance"><button data-c="cap" data-t="Glucose goes into the blood capillaries, then to the liver in the hepatic portal vein.">glucose</button><button data-c="cap" data-t="Amino acids go into the blood capillaries, then to the liver.">amino acids</button><button data-c="lac" data-t="Fatty acids and glycerol go into the lacteal, then through the lymph system, and later join the blood.">fatty acids and glycerol</button><button data-c="cap" data-t="Water and mineral salts go into the blood capillaries.">water and mineral salts</button></div>
+<svg viewBox="0 0 400 300" aria-label="A villus"><path d="M110 296V92q0-62 90-62t90 62v204" fill="#f7cdbb" stroke="#b5654a" stroke-width="4"/><path id="vc" d="M140 296V100q0-40 60-40t60 40v196M140 200h120M140 140h120" fill="none" stroke="#d0312d" stroke-width="5"/><path id="vl" d="M200 296V110" stroke="#e7b416" stroke-width="16" stroke-linecap="round"/><text x="20" y="150" font-size="14">blood</text><text x="20" y="167" font-size="14">capillaries</text><line x1="95" y1="160" x2="140" y2="160" stroke="#161616"/><text x="305" y="230" font-size="14">lacteal</text><line x1="300" y1="225" x2="208" y2="225" stroke="#161616"/><text x="230" y="22" font-size="13">wall one cell thick</text></svg><p class="cap">Tap a substance to see where it is absorbed.</p>`,
+ init(el){const c=el.querySelector('#vc'),l=el.querySelector('#vl'),cap=el.querySelector('.cap');
+ el.querySelector('.btns').onclick=e=>{const b=e.target.closest('button');if(!b)return;press(el,b);c.classList.toggle('hl',b.dataset.c==='cap');l.classList.toggle('hl',b.dataset.c==='lac');c.setAttribute('stroke-width',b.dataset.c==='cap'?9:5);l.setAttribute('stroke-width',b.dataset.c==='lac'?24:16);cap.textContent=b.dataset.t}}},
+skeleton:{h:`<svg viewBox="0 0 300 420" style="max-width:340px;margin:auto" aria-label="A skeleton with joints numbered 1 to 4"><g stroke="#555" stroke-width="7" stroke-linecap="round" fill="none"><circle cx="150" cy="42" r="28" fill="#f4f1ea"/><line x1="150" y1="72" x2="150" y2="246"/><ellipse cx="150" cy="140" rx="44" ry="50" stroke-width="4"/><line x1="100" y1="96" x2="200" y2="96"/><line x1="100" y1="100" x2="84" y2="190"/><line x1="84" y1="190" x2="74" y2="275"/><line x1="200" y1="100" x2="216" y2="190"/><line x1="216" y1="190" x2="226" y2="275"/><path d="M112 246q38 40 76 0" stroke-width="9"/><line x1="128" y1="262" x2="120" y2="355"/><line x1="120" y1="355" x2="118" y2="410"/><line x1="172" y1="262" x2="180" y2="355"/><line x1="180" y1="355" x2="182" y2="410"/></g>
+${[[100,100,1],[84,190,2],[172,262,3],[180,355,4]].map(([x,y,n])=>`<circle cx="${x}" cy="${y}" r="14" fill="#ce1126"/><text x="${x}" y="${y+5}" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">${n}</text>`).join('')}<text x="58" y="150" font-size="13" text-anchor="end">upper</text><text x="58" y="165" font-size="13" text-anchor="end">arm</text><text x="98" y="315" font-size="13" text-anchor="end">femur</text></svg>`},
+joints:{h:`<div class="btns"><button data-j="h">Move the hinge joint</button><button data-j="b">Move the ball-and-socket joint</button></div><svg viewBox="0 0 400 175" aria-label="A hinge joint and a ball-and-socket joint"><line x1="30" y1="80" x2="110" y2="80" stroke="#555" stroke-width="12" stroke-linecap="round"/><g class="hinge"><line x1="110" y1="80" x2="185" y2="80" stroke="#ce1126" stroke-width="12" stroke-linecap="round"/></g><circle cx="110" cy="80" r="11" fill="#f4f1ea" stroke="#555" stroke-width="3"/><text x="105" y="160" text-anchor="middle" font-size="14" font-weight="700">Hinge: one plane</text>
+<path d="M272 62a24 24 0 1 0 0 36" fill="none" stroke="#555" stroke-width="8"/><g class="ball"><line x1="290" y1="80" x2="365" y2="80" stroke="#ce1126" stroke-width="12" stroke-linecap="round"/></g><circle cx="290" cy="80" r="14" fill="#f4f1ea" stroke="#555" stroke-width="3"/><text x="300" y="160" text-anchor="middle" font-size="14" font-weight="700">Ball-and-socket: all directions</text></svg><p class="cap">Hinge joints (elbow, knee) swing back and forth like a door. Ball-and-socket joints (shoulder, hip) can move in every direction.</p>`,
+ init(el){el.querySelector('.btns').onclick=e=>{const b=e.target.closest('button');if(!b)return;restart(el.querySelector(b.dataset.j==='h'?'.hinge':'.ball'))}}},
+organs:{h:`<div class="btns" role="group" aria-label="Choose an organ"></div><div id="lv"></div><p class="cap"></p>`,
+ init(el){const O={lungs:[95,20,50,50,'The lungs load the blood with oxygen and remove carbon dioxide.'],liver:[25,80,92,50,'The liver is very active. It also breaks down extra amino acids into urea, so the blood leaving it is high in urea.'],kidney:[30,75,10,50,'The kidney filters urea out of the blood, so blood leaving it is low in urea.'],ileum:[30,75,50,92,'After a meal, the ileum absorbs digested food, so the blood leaving it is high in glucose and amino acids.'],'leg muscle':[12,92,50,28,'A working muscle uses lots of oxygen and glucose in respiration and makes lots of carbon dioxide.']};
+ const names=['oxygen','carbon dioxide','urea','glucose'],cols=['#1f5fbf','#6b6b6b','#c58a00','#ce1126'];
+ const bx=el.querySelector('.btns'),lv=el.querySelector('#lv'),cap=el.querySelector('.cap');
+ bx.innerHTML=Object.keys(O).map(k=>`<button data-k="${k}">${k}</button>`).join('');
+ const show=k=>{const v=O[k];lv.innerHTML=`<p style="margin:4px 0 8px;font-weight:700">Blood leaving the ${k}:</p>`+names.map((n,i)=>`<div class="lvl"><span>${n}</span><span class="b"><i style="width:${v[i]}%;background:${cols[i]}"></i></span><span>${v[i]>70?'high':v[i]<35?'low':'medium'}</span></div>`).join('');cap.textContent=v[4];press(bx,bx.querySelector(`[data-k="${k}"]`))};
+ bx.onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.k)};show('lungs')}},
+glucose:{h:`<p style="margin:0 0 6px"><b>Marcus</b> (healthy) and <b>Dana</b> (Type 1 diabetes) each ate the same lunch with a sweet drink. Their blood glucose was measured every half hour.</p><div class="btns"><button data-s="0" aria-pressed="true">Show Marcus</button><button data-s="1" aria-pressed="true">Show Dana</button></div><div class="small" style="display:flex;gap:14px;flex-wrap:wrap">${keyHTML('#1f5fbf','Marcus')}${keyHTML('#ce1126','Dana')}${keyHTML('#161616','glucose appears in urine above this line',1)}</div><div class="fig" style="min-height:340px"><svg></svg></div>`,
+ init(el){const box=el.querySelector('.fig');const cfg={x:[0,4],y:[2,18],xt:[0,.5,1,1.5,2,2.5,3,3.5,4].map(v=>[v,v]),yt:[2,4,6,8,10,12,14,16,18],minor:[3,5,7,9,11,13,15,17],xl:'Time after lunch / hours',yl:'Blood glucose / mmol per L',hl:[[10,'10']],series:[
+ {c:'#1f5fbf',p:[[0,4.5],[.5,7],[1,8],[1.5,6.5],[2,5],[2.5,4.2],[3,4.5],[3.5,4.6],[4,4.6]]},
+ {c:'#ce1126',p:[[0,7],[.5,10],[1,13.5],[1.5,16],[2,15.5],[2.5,14],[3,12],[3.5,10],[4,8.8]]}]};
+ const d=chart(box,cfg);el.querySelector('.btns').onclick=e=>{const b=e.target.closest('button');if(!b)return;const z=cfg.series[+b.dataset.s];z.on=z.on===false;b.setAttribute('aria-pressed',z.on!==false);d()}}},
+temp:{h:`<p style="margin:0 0 6px"><b>Jaden</b> did a 20-minute running drill at football training in Arima, at 4:00 p.m. A sensor recorded his core temperature on two different days.</p><div class="btns"><button data-s="0" aria-pressed="true">Hot, humid day</button><button data-s="1" aria-pressed="true">Hot, breezy dry day</button></div><div class="small" style="display:flex;gap:14px;flex-wrap:wrap">${keyHTML('#ce1126','humid day')}${keyHTML('#1f5fbf','breezy dry day',1)}</div><div class="fig" style="min-height:340px"><svg></svg></div>`,
+ init(el){const box=el.querySelector('.fig');const tl=['3:50','4:00','4:10','4:20','4:30','4:40','4:50','5:00','5:10'];
+ const cfg={x:[0,80],y:[36.6,39],xt:tl.map((l,i)=>[i*10,l]),yt:[36.6,36.8,37,37.2,37.4,37.6,37.8,38,38.2,38.4,38.6,38.8,39].map(v=>+v.toFixed(1)),xl:'Time of day (p.m.)',yl:'Core temperature / °C',band:[10,30,'drill'],series:[
+ {c:'#ce1126',p:[[0,36.8],[10,36.8],[15,37.4],[20,37.9],[25,38.3],[30,38.6],[35,38.4],[40,38.1],[50,37.6],[60,37.3],[70,37],[80,36.9]]},
+ {c:'#1f5fbf',d:'7 5',p:[[0,36.8],[10,36.8],[15,37.3],[20,37.7],[25,38],[30,38.2],[35,37.9],[40,37.6],[50,37.1],[60,36.9],[70,36.8],[80,36.8]]}]};
+ const d=chart(box,cfg);el.querySelector('.btns').onclick=e=>{const b=e.target.closest('button');if(!b)return;const z=cfg.series[+b.dataset.s];z.on=z.on===false;b.setAttribute('aria-pressed',z.on!==false);d()}}},
+skin:{h:`<div class="btns" role="group" aria-label="Conditions"><button data-m="h">Too hot</button><button data-m="n" aria-pressed="true">Normal</button><button data-m="c">Too cold</button></div><svg viewBox="0 0 400 300" aria-label="A section through skin, parts labelled P to T"></svg><p class="cap"></p>`,
+ init(el){const svg=el.querySelector('svg'),cap=el.querySelector('.cap');
+ const C={h:'<b>Too hot:</b> the arterioles widen (vasodilation), so more blood flows near the surface and loses heat. Sweat comes out of the pores and evaporates, taking heat away.',n:'<b>Normal:</b> a medium amount of blood flows near the surface. Little sweat.',c:'<b>Too cold:</b> the arterioles narrow (vasoconstriction), so less blood flows near the surface and less heat is lost. No sweat. The hair erector muscles pull the hairs up (goose bumps).'};
+ const draw=k=>{const w=k==='h'?10:k==='c'?2.5:5,ang=k==='c'?-28:0;
+ let s=`<rect x="0" y="40" width="400" height="44" fill="#eec3a0"/><rect x="0" y="84" width="400" height="140" fill="#f6dbd0"/><rect x="0" y="224" width="400" height="76" fill="#fbe8a9"/>${[30,80,130,180,230,280,330,380].map((x,i)=>`<circle cx="${x}" cy="${256+(i%2)*14}" r="18" fill="none" stroke="#d9be5c" stroke-width="2"/>`).join('')}`;
+ s+=`<path d="M150 224V100q25-34 50 0v124" fill="none" stroke="#d0312d" stroke-width="${w}"/>`;
+ s+=`<path d="M90 200c-20 0-20-18 0-18s20 18 0 18-20-18 0-18" fill="none" stroke="#3a7bd5" stroke-width="4" transform="translate(0 6)"/><path d="M92 186V40" stroke="#3a7bd5" stroke-width="3" fill="none"/>`;
+ if(k==='h')s+=`<circle cx="92" cy="30" r="6" fill="#3aa0e0"/><circle cx="110" cy="22" r="4" fill="#3aa0e0"/><circle cx="76" cy="24" r="4" fill="#3aa0e0"/>`;
+ s+=`<ellipse cx="300" cy="190" rx="13" ry="26" fill="#c98b6b"/><g transform="rotate(${ang} 300 190)"><line x1="300" y1="190" x2="300" y2="0" stroke="#5b3a1e" stroke-width="5"/></g><line x1="306" y1="178" x2="${k==='c'?340:345}" y2="${k==='c'?110:90}" stroke="#a52a2a" stroke-width="${k==='c'?8:5}"/>`;
+ s+=lab(80,196,'P',40,196)+lab(92,40,'Q',40,62)+lab(150,130,'R',220,140)+lab(330,120,'S',375,140)+lab(200,262,'T',200,262);
+ s+=`<text x="396" y="62" font-size="12" text-anchor="end">epidermis</text><text x="396" y="104" font-size="12" text-anchor="end">dermis</text>`;
+ svg.innerHTML=s;cap.innerHTML=C[k]};
+ el.querySelector('.btns').onclick=e=>{const b=e.target.closest('button');if(!b)return;press(el,b);draw(b.dataset.m)};draw('n')}},
+nephron:{h:`<div class="btns" role="group" aria-label="Follow a substance"><button data-p="G I" data-t="Glucose is small, so it is filtered out at the glomerulus (G). ALL of it is taken back into the blood in the proximal convoluted tubule (I). Healthy urine has no glucose.">glucose</button><button data-p="G H I J K" data-t="Urea is filtered out at the glomerulus. Very little is taken back, so it flows all the way through and leaves in the urine.">urea</button><button data-p="G I J K" data-t="Water is filtered out at the glomerulus. A lot is taken back along the tubule. The collecting duct (K) takes back more or less water, depending on ADH.">water</button><button data-p="G" data-t="Red blood cells and proteins are too big to be filtered. They stay in the blood in the glomerulus and leave the kidney in the blood.">protein and red cells</button></div>
+<svg viewBox="0 0 400 320" aria-label="A nephron, parts labelled G to K"><path data-p="A" d="M10 40q40 0 62 30" stroke="#d0312d" stroke-width="6" fill="none"/><path d="M78 92q30 24 4 60" stroke="#8a2be2" stroke-width="5" fill="none"/>
+<path data-p="H" d="M118 52a42 42 0 1 0 0 72" fill="none" stroke="#7d5a50" stroke-width="7"/><g data-p="G">${[[80,78],[92,92],[78,100],[96,74],[86,112],[70,90]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="10" fill="none" stroke="#d0312d" stroke-width="5"/>`).join('')}</g>
+<path data-p="I" d="M118 52c20-10 30 20 50 6s30 22 50 6 20 14 10 26" fill="none" stroke="#c07a2c" stroke-width="7"/>
+<path data-p="J" d="M228 92V270q0 24 24 0V110" fill="none" stroke="#d9a400" stroke-width="7"/>
+<path d="M252 110c10-20 30 10 50-12" fill="none" stroke="#c07a2c" stroke-width="7"/>
+<path data-p="K" d="M330 40V305" stroke="#5b7f99" stroke-width="12" fill="none"/><path d="M302 98h28" stroke="#c07a2c" stroke-width="7"/><text x="345" y="314" font-size="13">to ureter</text><text x="10" y="30" font-size="13">blood in</text>
+${lab(84,92,'G',30,170)}${lab(118,124,'H',110,190)}${lab(170,58,'I',170,20)}${lab(228,200,'J',190,230)}${lab(330,180,'K',378,180)}</svg><p class="cap">Tap a substance to follow where it goes.</p>`,
+ init(el){const cap=el.querySelector('.cap');el.querySelector('.btns').onclick=e=>{const b=e.target.closest('button');if(!b)return;press(el,b);const on=b.dataset.p.split(' ');el.querySelectorAll('svg [data-p]').forEach(p=>p.classList.toggle('hl',on.includes(p.dataset.p)));cap.textContent=b.dataset.t}}},
+adh:{h:`<div class="btns" role="group" aria-label="Water situation"><button data-m="s" aria-pressed="true">Hot day, sweated a lot, drank little</button><button data-m="w">Drank a lot of water</button></div><div id="ad"></div>`,
+ init(el){const ad=el.querySelector('#ad');const M={s:['more concentrated',90,'more water back into the blood','small amount, dark and concentrated',30,'#c98a12'],w:['more dilute',15,'less water back into the blood','a lot, pale and dilute',85,'#f4e27a']};
+ const draw=k=>{const[b,a,d,u,h,c]=M[k];ad.innerHTML=`<div style="display:grid;grid-template-columns:minmax(0,1fr) 90px;gap:12px;align-items:end"><div><p style="margin:6px 0"><b>Blood:</b> ${b}</p><div class="lvl"><span>ADH from the pituitary</span><span class="b"><i style="width:${a}%;background:#7a3bbf"></i></span><span>${a>50?'more':'less'}</span></div><p style="margin:6px 0"><b>Collecting duct lets</b> ${d}</p><p style="margin:6px 0"><b>Urine:</b> ${u}</p></div><svg viewBox="0 0 90 120" aria-label="Urine jar"><rect x="10" y="${110-h}" width="70" height="${h}" fill="${c}"/><path d="M10 10V110H80V10" fill="none" stroke="#161616" stroke-width="3"/></svg></div>`};
+ el.querySelector('.btns').onclick=e=>{const b=e.target.closest('button');if(!b)return;press(el,b);draw(b.dataset.m)};draw('s')}},
+cycle:{h:`<div class="small" style="display:flex;gap:14px;flex-wrap:wrap">${keyHTML('#8a8a8a','FSH',1)}${keyHTML('#161616','LH')}${keyHTML('#ce1126','oestrogen',1)}${keyHTML('#1f5fbf','progesterone')}</div><div class="fig"><svg></svg></div><label class="small" for="cd">Day of the cycle: <b id="cdn">1</b></label><input class="range" id="cd" type="range" min="1" max="28" step="1" value="1"><div class="small">Thickness of the uterus lining</div><div class="lining"><i></i></div><p class="cap"></p>`,
+ init(el){const box=el.querySelector('.fig'),r=el.querySelector('input'),cap=el.querySelector('.cap'),li=el.querySelector('.lining i'),dn=el.querySelector('#cdn');
+ const g=(x,m,s)=>Math.exp(-((x-m)**2)/(2*s*s));const days=[];for(let d=1;d<=28;d+=.25)days.push(d);
+ const mk=f=>days.map(d=>[d,f(d)]);
+ const cfg={x:[1,28],y:[0,100],xt:[1,4,7,10,14,18,21,24,28].map(v=>[v,v]),yt:[0,50,100],xl:'Day of the cycle',yl:'Hormone level',cur:1,series:[
+ {c:'#8a8a8a',d:'6 4',p:mk(d=>12+22*g(d,3,3)+30*g(d,13.6,.8))},{c:'#161616',p:mk(d=>6+88*g(d,14,.6))},{c:'#ce1126',d:'9 4',p:mk(d=>10+62*g(d,12.3,2)+30*g(d,21,3))},{c:'#1f5fbf',p:mk(d=>4+78*g(d,21,3.2))}]};
+ const lin=[[1,60],[5,12],[14,55],[22,88],[26,88],[28,75]];
+ const say=d=>d<=5?'<b>Days 1 to 5: menstruation.</b> The old lining breaks down and leaves as blood. FSH is starting to rise.':d<=12?'<b>Days 6 to 12:</b> FSH has made an egg ripen in the ovary. Oestrogen is rising and rebuilding the lining.':d<=15?'<b>Around day 14: ovulation.</b> A sudden sharp rise of LH makes the ovary release the egg into the oviduct.':d<=24?'<b>Days 16 to 24:</b> progesterone is high and keeps the lining thick, ready for an embryo to implant.':'<b>Days 25 to 28:</b> no embryo, so progesterone falls. Without it, the lining will break down and a new cycle begins.';
+ const d=chart(box,cfg);const up=()=>{const v=+r.value;cfg.cur=v;d();dn.textContent=v;li.style.width=interp(lin,v)+'%';cap.innerHTML=say(v)};r.oninput=up;up()}},
+repro:{h:`<svg viewBox="0 0 400 300" aria-label="Female reproductive system, parts labelled P to T"><path d="M150 92q50-24 100 0l-14 104q-36 22-72 0z" fill="#f2b3b3" stroke="#a54848" stroke-width="3"/><path d="M168 104q32-12 64 0l-10 80q-22 12-44 0z" fill="#e47e7e"/><path d="M150 96q-50-30-86-14q-24 14-12 44" fill="none" stroke="#a54848" stroke-width="9"/><path d="M250 96q50-30 86-14q24 14 12 44" fill="none" stroke="#a54848" stroke-width="9"/><ellipse cx="88" cy="140" rx="24" ry="16" fill="#f6d2e4" stroke="#a54848" stroke-width="2"/><ellipse cx="312" cy="140" rx="24" ry="16" fill="#f6d2e4" stroke="#a54848" stroke-width="2"/><rect x="186" y="196" width="28" height="26" fill="#d98e8e" stroke="#a54848" stroke-width="2"/><path d="M182 222h36l8 72h-52z" fill="#f2c4c4" stroke="#a54848" stroke-width="2"/>
+${lab(96,74,'P',70,30)}${lab(312,140,'Q',366,190)}${lab(200,140,'R',200,140)}${lab(214,208,'S',272,214)}${lab(208,262,'T',272,270)}</svg><p class="cap">The female reproductive system, seen from the front.</p>`},
+synapse:{h:`<div class="btns"><button data-s="f">Send a message</button><button data-s="p">Practise (use it again)</button><button data-s="r">Start fresh</button></div><svg class="syn" viewBox="0 0 400 230" aria-label="A synapse with parts labelled A to D"></svg><p class="cap"></p>`,
+ init(el){const svg=el.querySelector('svg'),cap=el.querySelector('.cap');let st=1;
+ const draw=()=>{const nv=2+st*2,nr=2+st*2;let s=AR+`<path d="M0 98H80q20-56 90-52h20v148h-20q-70 4-90-52H0z" fill="#cfe0f5" stroke="#3d6ea8" stroke-width="2"/><path class="post" d="M215 46h45q70-14 140 24v80q-70 40-140 34h-45z" fill="#f6d3c2" stroke="#b5654a" stroke-width="2"/>`;
+ for(let i=0;i<nv;i++){const x=110+(i%3)*28,y=70+Math.floor(i/3)*34;s+=`<circle cx="${x}" cy="${y}" r="12" fill="#fff" stroke="#3d6ea8" stroke-width="2"/><circle cx="${x-3}" cy="${y-2}" r="2.5" fill="#3d6ea8"/><circle cx="${x+4}" cy="${y+3}" r="2.5" fill="#3d6ea8"/>`}
+ for(let i=0;i<nr;i++){const y=60+i*(110/Math.max(nr-1,1));s+=`<rect class="rc" x="213" y="${y-5}" width="10" height="10" rx="2" fill="#555"/>`}
+ s+=`<g class="nt">${[70,100,125,150,175].map((y,i)=>`<circle cx="${200+(i%2)*4}" cy="${y}" r="3.5" fill="#ce1126"/>`).join('')}</g><circle cx="200" cy="112" r="3.5" fill="#ce1126"/><circle cx="204" cy="132" r="3.5" fill="#ce1126"/>`;
+ s+=`<line x1="10" y1="112" x2="60" y2="112" stroke="#161616" stroke-width="3" marker-end="url(#ah)"/><text x="10" y="90" font-size="13">impulse</text>`;
+ s+=lab(110,70,'A',110,22)+lab(202,122,'B',160,214)+lab(202,46,'C',240,18)+lab(218,60,'D',300,18)+`<text x="300" y="214" font-size="13">next neurone</text>`;
+ svg.innerHTML=s;cap.innerHTML=`Synapse strength: <b>${'★'.repeat(st)}${'☆'.repeat(4-st)}</b> — ${nv} vesicles, ${nr} receptors.${st>1?' Each time it is used, more neurotransmitter is released and more receptors are made, so the message crosses more easily.':''}`};
+ el.querySelector('.btns').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.s;if(k==='p'){st=Math.min(4,st+1);draw();restart2()}else if(k==='r'){st=1;draw()}else restart2()};
+ const restart2=()=>{svg.classList.remove('fire');void svg.getBoundingClientRect();svg.classList.add('fire')};draw()}}
+};
+
+/* ---------- activities ---------- */
+const actMax=a=>a.t==='mcq'||a.t==='num'?1:a.t==='match'?a.items.length:a.t==='order'?a.steps.length:a.m;
+const st=id=>S[id]||(S[id]={});
+function actHTML(a,id,n){
+  const head=`<p class="q">${n}. ${esc(a.q).replace(/\n/g,'<br>')} <small>[${actMax(a)} mark${actMax(a)>1?'s':''}]</small></p>`;
+  if(a.t==='mcq')return head+`<div class="opts">${a.o.map((o,i)=>`<button data-i="${i}"><span>${L[i]}</span>${esc(o)}</button>`).join('')}</div><div class="fb"></div>`;
+  if(a.t==='match')return head+a.items.map(([t],i)=>`<div class="row" data-i="${i}"><span>${esc(t)}</span><select aria-label="${esc(t)}"><option value="">Choose…</option>${a.ch.map(c=>`<option>${esc(c)}</option>`).join('')}</select></div>`).join('')+`<button class="btn main chk" style="margin-top:10px">Check</button><div class="fb"></div>`;
+  if(a.t==='order')return head+a.show.map(i=>`<div class="row" data-i="${i}"><span>${esc(a.steps[i])}</span><select aria-label="Position"><option value="">Step…</option>${a.steps.map((_,j)=>`<option value="${j}">Step ${j+1}</option>`).join('')}</select></div>`).join('')+`<button class="btn main chk" style="margin-top:10px">Check</button><div class="fb"></div>`;
+  if(a.t==='num')return head+`<div class="num"><input type="number" inputmode="decimal" step="any" aria-label="Your answer"><span>${a.u}</span><button class="btn main chk">Check</button></div><div class="fb"></div>`;
+  return head+`<textarea placeholder="Write your answer in full sentences."></textarea><div class="btns" style="margin-top:8px"><button class="btn main chk">Check against the mark scheme</button></div><div class="mk"></div><div class="fb"></div>`;
+}
+function bindAct(el,a,id){
+  const fb=el.querySelector('.fb'),s=st(id);
+  const verdict=(sc,mx)=>`<span class="v ${sc===mx?'ok':'no'}">${sc===mx?'Correct!':sc?`${sc} out of ${mx}.`:'Not quite.'}</span> `;
+  const finish=(sc,extra)=>{s.done=1;s.sc=sc;save();fb.innerHTML=verdict(sc,actMax(a))+(extra||'')+(a.w?' '+esc(a.w):'');update()};
+  if(a.t==='mcq'){const bs=[...el.querySelectorAll('.opts button')];
+    const paint=pick=>{bs.forEach((b,i)=>{b.disabled=true;if(i===a.a)b.classList.add('right');else if(i===pick)b.classList.add('wrong')})};
+    if(s.done){paint(s.v);fb.innerHTML=verdict(s.sc,1)+esc(a.w)}
+    bs.forEach((b,i)=>b.onclick=()=>{if(s.done)return;s.v=i;paint(i);finish(i===a.a?1:0,i===a.a?'':`The answer is ${L[a.a]}.`)});}
+  if(a.t==='match'||a.t==='order'){const rows=[...el.querySelectorAll('.row')],btn=el.querySelector('.chk');
+    const right=(r)=>{const i=+r.dataset.i,v=r.querySelector('select').value;return a.t==='match'?v===a.items[i][1]:v!==''&&+v===i};
+    const good=r=>a.t==='match'?a.items[+r.dataset.i][1]:'Step '+(+r.dataset.i+1);
+    const paint=()=>{let n=0;rows.forEach(r=>{const ok=right(r);n+=ok;r.classList.add(ok?'right':'wrong');r.querySelector('select').disabled=true;if(!ok)r.insertAdjacentHTML('beforeend',`<span class="fix">Answer: ${esc(good(r))}</span>`)});btn.hidden=true;return n};
+    if(s.done){rows.forEach((r,i)=>{r.querySelector('select').value=(s.v||[])[i]??''});paint();fb.innerHTML=verdict(s.sc,actMax(a))+esc(a.w)}
+    btn.onclick=()=>{if(rows.some(r=>!r.querySelector('select').value)){fb.innerHTML='<span class="v no">Choose an answer for every line first.</span>';return}s.v=rows.map(r=>r.querySelector('select').value);finish(paint())};}
+  if(a.t==='num'){const inp=el.querySelector('input'),btn=el.querySelector('.chk');
+    const paint=v=>{inp.value=v;inp.disabled=true;btn.hidden=true};
+    if(s.done){paint(s.v);fb.innerHTML=verdict(s.sc,1)+esc(a.w)}
+    btn.onclick=()=>{if(inp.value==='')return;const v=parseFloat(inp.value);s.v=inp.value;paint(inp.value);finish(Math.abs(v-a.a)<=a.tol+1e-9?1:0)};}
+  if(a.t==='write'){const ta=el.querySelector('textarea'),btn=el.querySelector('.chk'),mk=el.querySelector('.mk');
+    ta.value=s.txt||'';ta.oninput=()=>{s.txt=ta.value;save()};
+    const open=()=>{btn.hidden=true;mk.innerHTML=`<p style="margin:12px 0 4px"><b>Mark scheme.</b> Tick each point your answer clearly makes. Be honest!</p><ul class="scheme">${a.s.map((p,i)=>`<li><label><input type="checkbox" data-i="${i}" ${(s.ticks||[]).includes(i)?'checked':''}><span>${esc(p)}</span></label></li>`).join('')}</ul><div class="btns" style="margin-top:10px"><button class="btn main sv">Save my mark</button><button class="btn ghost cp">Copy for Claude</button></div><p class="small cpm"></p>`;
+      mk.querySelector('.sv').onclick=()=>{const t=[...mk.querySelectorAll('input:checked')].map(c=>+c.dataset.i);s.ticks=t;finish(Math.min(t.length,a.m),'')};
+      mk.querySelector('.cp').onclick=()=>{const txt=`I am a Form 5 student revising CSEC Human and Social Biology. Please mark my answer like a CSEC examiner.\n\nQuestion (${a.m} marks): ${a.q}\n\nMark scheme points:\n${a.s.map(p=>'- '+p).join('\n')}\n\nMy answer: ${ta.value||'(blank)'}\n\nTell me my mark out of ${a.m}, which points I earned, and give me a hint for each point I missed. Do not just write the full answer for me. Use simple language.`;
+        const m=mk.querySelector('.cpm');const ok=()=>{m.innerHTML='Copied. Open <a href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a> and paste it in.'};
+        try{navigator.clipboard.writeText(txt).then(ok,()=>{m.textContent='Could not copy automatically. Select your answer and copy it yourself.'})}catch(e){m.textContent='Could not copy automatically.'}}};
+    btn.onclick=()=>{if(ta.value.trim().length<8){fb.innerHTML='<span class="v no">Write your answer first, then check it.</span>';return}fb.innerHTML='';open()};
+    if(s.done){open();fb.innerHTML=verdict(s.sc,a.m)+'You can change your ticks and save again.'}}
+}
+
+/* ---------- render ---------- */
+const main=document.getElementById('main'),nav=document.getElementById('nav');
+main.innerHTML=T.map((t,ti)=>`<section class="topic" id="${t.id}"><div class="kicker">Topic ${ti+1} of ${T.length}</div><h2>${t.title}</h2><p class="lead">${t.lead}</p>
+<div class="step"><b>1</b>Look</div>${t.vis.map(v=>`<div class="panel" data-v="${v}">${VIS[v].h}</div>`).join('')}
+<div class="step"><b>2</b>Read</div><ul class="notes">${t.notes.map(n=>`<li>${n}</li>`).join('')}</ul>
+<div class="step"><b>3</b>Try</div>${t.acts.map((a,i)=>`<div class="act" data-id="${t.id}-${i}">${actHTML(a,`${t.id}-${i}`,i+1)}</div>`).join('')}
+<div class="acts-foot"><span class="tscore" data-t="${t.id}"></span><button class="btn ghost rs" data-t="${t.id}">Start this topic again</button></div></section>`).join('');
+document.querySelectorAll('.panel[data-v]').forEach(p=>{const v=VIS[p.dataset.v];if(v.init)v.init(p)});
+T.forEach(t=>t.acts.forEach((a,i)=>bindAct(main.querySelector(`.act[data-id="${t.id}-${i}"]`),a,`${t.id}-${i}`)));
+main.querySelectorAll('.rs').forEach(b=>b.onclick=()=>{const t=T.find(x=>x.id===b.dataset.t);t.acts.forEach((a,i)=>{const id=`${t.id}-${i}`;delete S[id];const el=main.querySelector(`.act[data-id="${id}"]`);el.innerHTML=actHTML(a,id,i+1);bindAct(el,a,id)});save();update()});
+function update(){
+  let tried=0,all=0,sc=0,mx=0;const rows=[];
+  nav.innerHTML=T.map((t,ti)=>{let d=0,s=0,m=0;t.acts.forEach((a,i)=>{const x=S[`${t.id}-${i}`];m+=actMax(a);if(x&&x.done){d++;s+=x.sc||0}});
+    tried+=d;all+=t.acts.length;sc+=s;mx+=m;
+    const ts=main.querySelector(`.tscore[data-t="${t.id}"]`);if(ts)ts.textContent=`${d} of ${t.acts.length} tried · score ${s} / ${m}`;
+    rows.push(`<tr><td><a href="#${t.id}">${ti+1}. ${t.title}</a></td><td class="n">${d} / ${t.acts.length}</td><td class="n">${d?`${s} / ${m}`:'—'}</td></tr>`);
+    return `<a href="#${t.id}" class="${d===t.acts.length?'done':d?'part':''}">${d===t.acts.length?'✓ ':''}${ti+1}. ${t.title.split(/,| and /)[0]}</a>`}).join('')+`<a href="#results">Results</a>`;
+  document.getElementById('sumrows').innerHTML=rows.join('')+`<tr><th>Total</th><th class="n">${tried} / ${all}</th><th class="n">${sc} / ${mx}</th></tr>`;
+  document.getElementById('pbar').style.width=(100*tried/all)+'%';
+  document.getElementById('ptext').textContent=`${tried} of ${all} questions tried · score so far ${sc} / ${mx}`;
+}
+update();
+}
+</script>
+</body>
+</html>
